@@ -1,5 +1,4 @@
 {
-  "outputDirectory": ".next",
   "redirects": [
     {
       "source": "/webmail",

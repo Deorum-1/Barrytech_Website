@@ -33,3 +33,5 @@ NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 Restart the development server after changing `.env.local`. The Web3Forms access key must belong to the inbox that should receive the visitor's name, email, phone, organization type, selected services, and message. EmailJS sends the detailed service descriptions to the visitor.
 
 When deploying, add all four variables to the hosting provider's build environment and redeploy. The Web3Forms access key and EmailJS public key are included in the browser build. Never commit `.env.local` or private service credentials.
+
+For Vercel, use the Next.js framework preset and leave the Output Directory unset so Vercel can handle the `.next` build with its Next.js runtime. Do not set it to `dist` or `.next`.
