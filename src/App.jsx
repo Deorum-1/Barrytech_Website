@@ -1,23 +1,20 @@
-import { Routes, Route, Link, useLocation } from 'react-router-dom'
+'use client'
+
 import { useEffect, useRef } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Send } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import Link from './components/Link.jsx'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
-import Home from './pages/Home.jsx'
-import About from './pages/About.jsx'
-import Services from './pages/Services.jsx'
-import ServiceDetail from './pages/ServiceDetail.jsx'
-import Contact from './pages/Contact.jsx'
-import Assessment from './pages/Assessment.jsx'
-import NotFound from './pages/NotFound.jsx'
 import ThemeProvider from './components/ThemeProvider.jsx'
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  const pathname = usePathname()
   const isFirstRender = useRef(true)
 
   useEffect(() => {
+    const hash = window.location.hash
     if (hash) {
       const frame = window.requestAnimationFrame(() => {
         document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({
@@ -34,12 +31,12 @@ function ScrollToTop() {
       return
     }
     document.getElementById('main')?.focus({ preventScroll: true })
-  }, [pathname, hash])
+  }, [pathname])
 
   return null
 }
 
-export default function App() {
+export default function App({ children }) {
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
@@ -47,15 +44,7 @@ export default function App() {
         <a href="#main" className="skip-link dark:bg-slate-800 dark:text-white">Skip to content</a>
         <Navbar />
         <main id="main" tabIndex={-1} className="outline-none">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/assessment" element={<Assessment />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          {children}
         </main>
         <Footer />
         <Link

@@ -1,4 +1,6 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+'use client'
+
+import Link from '../components/Link.jsx'
 import { ArrowRight, Check, Phone } from 'lucide-react'
 import Icon from '../components/Icon.jsx'
 import PageHeader from '../components/PageHeader.jsx'
@@ -7,13 +9,12 @@ import usePageMeta from '../hooks/usePageMeta.js'
 import { getService, services } from '../data/services.js'
 import { company } from '../data/company.js'
 
-export default function ServiceDetail() {
-  const { slug } = useParams()
+export default function ServiceDetail({ slug }) {
   const s = getService(slug)
 
   usePageMeta(s ? s.title : 'Service not found', s ? s.tagline : undefined)
 
-  if (!s) return <Navigate to="/services" replace />
+  if (!s) return null
   const others = services.filter((x) => x.slug !== s.slug)
 
   return (

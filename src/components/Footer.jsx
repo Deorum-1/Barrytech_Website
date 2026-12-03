@@ -1,13 +1,13 @@
-import { Link, useLocation } from 'react-router-dom'
+import Link from './Link.jsx'
+import { usePathname } from 'next/navigation'
 import { ArrowRight, ArrowUp, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { services } from '../data/services.js'
 import { company } from '../data/company.js'
-import logoOnDark from '../assets/logo-on-dark.png'
 
 const { contact } = company
 
 export default function Footer() {
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   // On a service page the band speaks to that service; elsewhere it stays generic
   const service = services.find((s) => `/services/${s.slug}` === pathname)
 
@@ -38,7 +38,7 @@ export default function Footer() {
 
       <div className="container-x grid gap-8 py-12 sm:grid-cols-2 sm:gap-10 sm:py-14 lg:grid-cols-4">
         <div>
-          <img src={logoOnDark} alt="BarryTech" width="3011" height="1363" className="h-12 w-auto" />
+          <img src="/logo-on-dark.png" alt="BarryTech" width="3011" height="1363" className="h-12 w-auto" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">{company.slogan}</p>
           <a
             href={`https://wa.me/${contact.whatsapp}`}

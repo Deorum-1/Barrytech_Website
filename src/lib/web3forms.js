@@ -1,9 +1,9 @@
 const WEB3FORMS_SUBMIT_URL = 'https://api.web3forms.com/submit'
-const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
 
 export async function sendAssessmentRequest(formData) {
   if (!accessKey) {
-    throw new Error('Web3Forms is not configured. Add VITE_WEB3FORMS_ACCESS_KEY to the deployment environment; its access key must belong to the inbox that should receive assessment requests.')
+    throw new Error('Web3Forms is not configured. Add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to the deployment environment; its access key must belong to the inbox that should receive assessment requests.')
   }
 
   const payload = new FormData()

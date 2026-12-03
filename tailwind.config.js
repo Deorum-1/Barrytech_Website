@@ -1,6 +1,6 @@
 /** Brand colors sampled from the BarryTech logo */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./app/**/*.{js,jsx}', './src/**/*.{js,jsx}'],
   darkMode: 'class',
   theme: {
     extend: {

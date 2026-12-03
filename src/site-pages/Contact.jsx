@@ -1,5 +1,7 @@
+'use client'
+
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import Link from '../components/Link.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import { company } from '../data/company.js'

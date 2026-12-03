@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from './Link.jsx'
 import { useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Icon from './Icon.jsx'

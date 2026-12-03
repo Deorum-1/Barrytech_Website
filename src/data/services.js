@@ -1,11 +1,11 @@
-import datacenter from '../assets/images/datacenter.jpg'
-import netSupport from '../assets/images/network-support.jpg'
-import serverRoom from '../assets/images/server-room.jpg'
-import physical from '../assets/images/physical.jpg'
-import webDashboard from '../assets/images/dashboard.png'
-import cybersecurityOfferImage from '../assets/images/offerings/cybersecurity.jpg'
-import projectBoardOfferImage from '../assets/images/offerings/project-board.jpg'
-import aiIntegrationOfferImage from '../assets/images/offerings/ai-integration.jpg'
+const datacenter = '/images/datacenter.jpg'
+const netSupport = '/images/network-support.jpg'
+const serverRoom = '/images/server-room.jpg'
+const physical = '/images/physical.jpg'
+const webDashboard = '/images/dashboard.png'
+const cybersecurityOfferImage = '/images/offerings/cybersecurity.jpg'
+const projectBoardOfferImage = '/images/offerings/project-board.jpg'
+const aiIntegrationOfferImage = '/images/offerings/ai-integration.jpg'
 
 // Each offering: [title, description, [bullets]]
 export const services = [

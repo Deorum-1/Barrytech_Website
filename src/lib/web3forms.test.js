@@ -8,7 +8,7 @@ afterEach(() => {
 
 describe('sendAssessmentRequest', () => {
   it('sends the assessment fields and generated email metadata', async () => {
-    vi.stubEnv('VITE_WEB3FORMS_ACCESS_KEY', 'test-access-key')
+    vi.stubEnv('NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY', 'test-access-key')
     const fetch = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
@@ -43,7 +43,7 @@ describe('sendAssessmentRequest', () => {
   })
 
   it('reports provider failures and unreadable responses', async () => {
-    vi.stubEnv('VITE_WEB3FORMS_ACCESS_KEY', 'test-access-key')
+    vi.stubEnv('NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY', 'test-access-key')
     const fetch = vi.fn()
       .mockResolvedValueOnce({
         ok: false,
@@ -70,7 +70,7 @@ describe('sendAssessmentRequest', () => {
   })
 
   it('fails clearly when no access key is configured', async () => {
-    vi.stubEnv('VITE_WEB3FORMS_ACCESS_KEY', '')
+    vi.stubEnv('NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY', '')
     const fetch = vi.fn()
     vi.stubGlobal('fetch', fetch)
     vi.resetModules()

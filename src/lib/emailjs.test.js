@@ -8,9 +8,9 @@ afterEach(() => {
 
 describe('sendSelectedServicesEmail', () => {
   it('sends selected service details using configured EmailJS credentials', async () => {
-    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 'test-service')
-    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 'test-template')
-    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'test-public-key')
+    vi.stubEnv('NEXT_PUBLIC_EMAILJS_SERVICE_ID', 'test-service')
+    vi.stubEnv('NEXT_PUBLIC_EMAILJS_TEMPLATE_ID', 'test-template')
+    vi.stubEnv('NEXT_PUBLIC_EMAILJS_PUBLIC_KEY', 'test-public-key')
     const fetch = vi.fn().mockResolvedValue({ ok: true })
     vi.stubGlobal('fetch', fetch)
     vi.resetModules()
@@ -49,9 +49,9 @@ describe('sendSelectedServicesEmail', () => {
   })
 
   it('reports provider failures and missing configuration', async () => {
-    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 'test-service')
-    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 'test-template')
-    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'test-public-key')
+    vi.stubEnv('NEXT_PUBLIC_EMAILJS_SERVICE_ID', 'test-service')
+    vi.stubEnv('NEXT_PUBLIC_EMAILJS_TEMPLATE_ID', 'test-template')
+    vi.stubEnv('NEXT_PUBLIC_EMAILJS_PUBLIC_KEY', 'test-public-key')
     const fetch = vi.fn().mockResolvedValue({
       ok: false,
       text: async () => 'Rate limit exceeded',
@@ -71,7 +71,7 @@ describe('sendSelectedServicesEmail', () => {
       'EmailJS could not send selected service details: Rate limit exceeded',
     )
 
-    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', '')
+    vi.stubEnv('NEXT_PUBLIC_EMAILJS_SERVICE_ID', '')
     vi.resetModules()
     const unconfiguredModule = await import('./emailjs.js')
     await expect(unconfiguredModule.sendSelectedServicesEmail(request)).rejects.toThrow(

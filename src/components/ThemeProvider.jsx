@@ -9,18 +9,18 @@ export function useTheme() {
 }
 
 export default function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
+  const [theme, setTheme] = useState('dark')
+
+  useEffect(() => {
     try {
       const savedTheme = window.localStorage.getItem('barrytech-theme')
       if (savedTheme === 'light' || savedTheme === 'dark') {
-        return savedTheme
+        setTheme(savedTheme)
       }
     } catch (error) {
       console.error('Unable to read the saved theme preference.', error)
     }
-
-    return 'dark'
-  })
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement

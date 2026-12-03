@@ -1,14 +1,14 @@
 const EMAILJS_SEND_URL = 'https://api.emailjs.com/api/v1.0/email/send'
 
 const emailConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
 }
 
 export async function sendSelectedServicesEmail({ name, email, serviceNames, serviceDetails, replyTo }) {
   if (!emailConfig.serviceId || !emailConfig.templateId || !emailConfig.publicKey) {
-    throw new Error('Email delivery is not configured. Add VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY to the deployment environment.')
+    throw new Error('Email delivery is not configured. Add NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY to the deployment environment.')
   }
 
   return sendEmail({

@@ -1,11 +1,12 @@
 # BarryTech Website
 
-React + Vite + Tailwind CSS (v3) + React Router + Framer Motion + Lucide icons.
+Next.js App Router + React + Tailwind CSS (v3) + Framer Motion + Lucide icons.
 
 ```bash
 npm install
 npm run dev      # local development
-npm run build    # production build in dist/
+npm run build    # production build
+npm start        # run the production build
 ```
 
 - Content lives in `src/data/` (company.js, services.js), so copy changes need no component edits.
@@ -13,7 +14,7 @@ npm run build    # production build in dist/
 - Brand colors (from the logo) are defined in `tailwind.config.js` (`brand`, `hot`, `ink`).
 - Dark mode is used on the first visit unless a theme choice has already been saved. The sun/moon button can switch themes, and explicit choices are saved in `localStorage`.
 - To test both themes, run `npm run dev`, use the navigation theme button, and reload to confirm the selection persists. Clear the `barrytech-theme` local storage key to test the dark-mode first-visit behavior.
-- Page titles/descriptions are set per route with `src/hooks/usePageMeta.js`. Update the placeholder social preview at `public/og-image.png` when branding changes.
+- Page titles/descriptions are defined in the App Router under `app/`. Update the placeholder social preview at `public/og-image.png` when branding changes.
 - The free assessment form sends the request and selected service names to Web3Forms, then emails the visitor detailed descriptions of selected services through EmailJS.
 
 ## Assessment form setup
@@ -23,10 +24,10 @@ Create a Web3Forms access key for the `info@sai.com.ng` inbox. In EmailJS, set t
 Configure the EmailJS template with `from_name` = `{{from_name}}`, `from_email` = `{{from_email}}`, and `reply_to` = `{{reply_to}}`. Set the template subject to `{{email_subject}}`. A plain-text body and an authenticated EmailJS sending service also reduce false spam classification. If the inbox domain is hosted outside EmailJS, add the provider's SPF and DKIM records and configure DMARC for the domain; this DNS setup may require access to the domain registrar or mail administrator.
 
 ```env
-VITE_WEB3FORMS_ACCESS_KEY=your_access_key
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
+NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_access_key
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
 Restart the development server after changing `.env.local`. The Web3Forms access key must belong to the inbox that should receive the visitor's name, email, phone, organization type, selected services, and message. EmailJS sends the detailed service descriptions to the visitor.

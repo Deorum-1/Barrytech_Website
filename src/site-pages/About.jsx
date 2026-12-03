@@ -1,9 +1,11 @@
+'use client'
+
 import { Target, Telescope } from 'lucide-react'
 import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import { company } from '../data/company.js'
-import teamPlanning from '../assets/images/project-delivery.jpg'
+const teamPlanning = '/images/project-delivery.jpg'
 
 export default function About() {
   usePageMeta(

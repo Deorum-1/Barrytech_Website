@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { usePathname } from 'next/navigation'
+import Link from './Link.jsx'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Mail, Menu, Moon, Sun, X } from 'lucide-react'
-import logo from '../assets/logo.png'
-import logoOnDark from '../assets/logo-on-dark.png'
 import Icon from './Icon.jsx'
 import { services } from '../data/services.js'
 import { company } from '../data/company.js'
@@ -27,6 +26,24 @@ const serviceBlurbs = {
 
 const easeOut = [0.22, 1, 0.36, 1]
 
+function NavLink({ to, end = false, className, children, ...props }) {
+  const pathname = usePathname()
+  const isActive = end
+    ? pathname === to
+    : pathname === to || pathname.startsWith(`${to}/`)
+
+  return (
+    <Link
+      to={to}
+      className={typeof className === 'function' ? className({ isActive }) : className}
+      aria-current={isActive ? 'page' : undefined}
+      {...props}
+    >
+      {typeof children === 'function' ? children({ isActive }) : children}
+    </Link>
+  )
+}
+
 function ActivePill({ light, reduce }) {
   return (
     <motion.span
@@ -45,7 +62,7 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false)
   const [light, setLight] = useState(false)
   const headerRef = useRef(null)
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === 'dark'
   const reduce = useReducedMotion()
@@ -97,7 +114,7 @@ export default function Navbar() {
   }, [open])
 
   const navLinkClass = ({ isActive }) =>
-    `group/link relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold tracking-[0.01em] transition-colors duration-300 ${
+    `group/link relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold tracking-[0.01em] transition-colors duration-300 ${
       isActive
         ? light ? 'text-brand-900' : 'text-white'
         : light
@@ -106,10 +123,10 @@ export default function Navbar() {
     }`
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4">
-      <nav className="w-full max-w-7xl" aria-label="Main navigation">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-5 sm:pt-5">
+      <nav className="w-full max-w-[85rem]" aria-label="Main navigation">
         <div
-          className={`relative flex items-center justify-between gap-3 rounded-full border px-2.5 py-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow,color] duration-500 ease-out sm:px-4 ${
+          className={`relative flex h-[60px] items-center justify-between gap-3 rounded-full border px-2.5 py-1.5 backdrop-blur-xl transition-[background-color,border-color,box-shadow,color] duration-500 ease-out sm:h-[64px] sm:px-3 ${
             light
               ? 'border-white/80 bg-white text-ink shadow-[0_10px_36px_-16px_rgba(7,27,48,0.45)] ring-1 ring-ink/[0.06]'
               : 'border-white/10 bg-brand-800/95 text-white shadow-[0_18px_50px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/[0.04]'
@@ -124,11 +141,11 @@ export default function Navbar() {
             >
               <span>
                 <img
-                  src={light ? logo : logoOnDark}
+                  src={light ? '/logo.png' : '/logo-on-dark.png'}
                   alt="BarryTech — Secure Digital Innovations"
                   width="3011"
                   height="1363"
-                  className="h-12 w-auto transition-transform duration-500 group-hover:scale-[1.02] sm:h-14"
+                  className="h-11 w-auto transition-transform duration-500 group-hover:scale-[1.02] sm:h-14"
                 />
               </span>
             </Link>
@@ -258,7 +275,7 @@ export default function Navbar() {
           <div className="flex shrink-0 items-center gap-2">
             <Link
               to="/contact"
-              className={`group hidden items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-semibold text-white transition-all duration-300 lg:inline-flex ${
+              className={`group hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold text-white transition-all duration-300 lg:inline-flex ${
                 light
                   ? 'bg-hot-700 shadow-lg shadow-hot/20 hover:bg-hot-600'
                   : 'bg-hot-600 shadow-[0_12px_32px_-12px_rgba(255,20,20,0.8)] hover:bg-hot-700'

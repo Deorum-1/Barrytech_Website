@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from '../components/Link.jsx'
 import { ArrowRight, Check, MessageCircle, Phone } from 'lucide-react'
 import Hero from '../components/Hero.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -10,13 +12,13 @@ import usePageMeta from '../hooks/usePageMeta.js'
 import { services } from '../data/services.js'
 import { company } from '../data/company.js'
 // Used as the poster and the reduced-motion fallback for the feature band video
-import datacenter from '../assets/images/datacenter.jpg'
-import soc from '../assets/images/cloud-platform.jpg'
-import networkSupport from '../assets/images/network-support.jpg'
-import webProducts from '../assets/images/dashboard.png'
-import projectDelivery from '../assets/images/product.jpg'
-import physicalSecurity from '../assets/images/physical.jpg'
-import aiSolutionsImage from '../assets/images/offerings/ai-integration.jpg'
+const datacenter = '/images/datacenter.jpg'
+const soc = '/images/cloud-platform.jpg'
+const networkSupport = '/images/network-support.jpg'
+const webProducts = '/images/dashboard.png'
+const projectDelivery = '/images/product.jpg'
+const physicalSecurity = '/images/physical.jpg'
+const aiSolutionsImage = '/images/offerings/ai-integration.jpg'
 
 // The five key areas that enable digital success (our promise section)
 const keyAreas = [
