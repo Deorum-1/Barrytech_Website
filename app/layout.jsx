@@ -1,4 +1,5 @@
 import App from '../src/App.jsx'
+import ChatWidget from '../src/components/ChatWidget.jsx'
 import '../src/index.css'
 
 export const metadata = {
@@ -61,7 +62,7 @@ export default function RootLayout({ children }) {
         <link
           href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
           rel="stylesheet"
-        />
+        />        
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
@@ -69,6 +70,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <App>{children}</App>
+        <ChatWidget />
       </body>
     </html>
   )

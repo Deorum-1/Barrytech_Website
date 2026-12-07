@@ -14,6 +14,7 @@ const slides = [
     text: 'Modern IT and cybersecurity solutions that improve efficiency, strengthen security, and support digital transformation.',
     cta: ['What we do', '/services'],
     video: '/videos/file.mp4',
+    poster: '/images/datacenter.jpg',
     align: 'center',
   },
   {
@@ -23,6 +24,7 @@ const slides = [
     text: 'Networks, servers, data centers, cloud, and virtualization designed, deployed, and maintained for performance, availability, and growth.',
     cta: ['Explore IT infrastructure', '/services/it-infrastructure'],
     video: '/videos/video1.mp4',
+    poster: '/images/offerings/infrastructure.jpg',
   },
   {
     id: 'cybersecurity',
@@ -31,6 +33,7 @@ const slides = [
     text: 'From next-generation firewalls to a Security Operations Center, we help you detect, respond to, and recover from cyber threats.',
     cta: ['Explore cybersecurity', '/services/cybersecurity'],
     video: '/videos/video2.mp4',
+    poster: '/images/offerings/cybersecurity.jpg',
   },
   {
     id: 'web-development',
@@ -39,6 +42,7 @@ const slides = [
     text: 'Digital experiences built for speed, security, and results, from company websites and e-commerce to custom web applications.',
     cta: ['Explore web development', '/services/web-app-development'],
     video: '/videos/hero-bg2.mp4',
+    poster: '/images/offerings/web-development.jpg',
   },
   {
     id: 'ai-solutions',
@@ -47,6 +51,7 @@ const slides = [
     text: 'Practical AI assistants, automation, and analytics, with the governance to keep your data safe.',
     cta: ['See AI solutions', '/services/artificial-intelligence'],
     video: '/videos/video3.mp4',
+    poster: '/images/ai-automation.jpg',
   },
 ]
 
@@ -58,7 +63,7 @@ const copy = {
   exit: { opacity: 0, y: -12, transition: { duration: 0.2, ease: 'easeIn' } },
 }
 
-function VideoBackground({ src, maxDurationMs = SLIDE_MAX_MS, onEnded, onFail, onStart, onProgress }) {
+function VideoBackground({ src, poster, maxDurationMs = SLIDE_MAX_MS, onEnded, onFail, onStart, onProgress }) {
   const ref = useRef(null)
   const startedAt = useRef(null)
   const [ready, setReady] = useState(false)
@@ -68,34 +73,43 @@ function VideoBackground({ src, maxDurationMs = SLIDE_MAX_MS, onEnded, onFail, o
   }, [src])
 
   return (
-    <motion.video
-      ref={ref}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: ready ? 1 : 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: 'easeInOut' }}
-      onPlaying={() => {
-        setReady(true)
-        startedAt.current = Date.now()
-        onStart?.(src)
-      }}
-      onTimeUpdate={(e) => {
-        if (startedAt.current == null) return
-        onProgress?.(src, Math.min((Date.now() - startedAt.current) / maxDurationMs, 1))
-      }}
-      onEnded={onEnded}
-      onError={() => onFail?.(src)}
-      className="absolute inset-0 z-[2] h-full w-full object-cover motion-reduce:hidden"
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="auto"
-      aria-hidden="true"
-      tabIndex={-1}
-    >
-      <source src={src} type="video/mp4" onError={() => onFail?.(src)} />
-    </motion.video>
+    <>
+      <img
+        src={poster}
+        alt=""
+        fetchPriority="high"
+        className="absolute inset-0 z-[1] h-full w-full object-cover motion-reduce:hidden"
+        aria-hidden="true"
+      />
+      <motion.video
+        ref={ref}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: ready ? 1 : 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.6, ease: 'easeInOut' }}
+        onPlaying={() => {
+          setReady(true)
+          startedAt.current = Date.now()
+          onStart?.(src)
+        }}
+        onTimeUpdate={(e) => {
+          if (startedAt.current == null) return
+          onProgress?.(src, Math.min((Date.now() - startedAt.current) / maxDurationMs, 1))
+        }}
+        onEnded={onEnded}
+        onError={() => onFail?.(src)}
+        className="absolute inset-0 z-[2] h-full w-full object-cover motion-reduce:hidden"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src={src} type="video/mp4" onError={() => onFail?.(src)} />
+      </motion.video>
+    </>
   )
 }
 
@@ -162,6 +176,7 @@ export default function Hero() {
         <VideoBackground
           key={s.id}
           src={s.video}
+          poster={s.poster}
           maxDurationMs={slideMaxDurationMs}
           onEnded={() => handleEnded(s.video)}
           onFail={handleVideoFail}

@@ -50,7 +50,7 @@ export default function App({ children }) {
         <Link
           to="/assessment#assessment-form"
           aria-label="Book your free assessment"
-          className="fixed bottom-4 right-3 z-40 inline-flex items-center gap-2 rounded-full bg-hot px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-ink/20 transition hover:-translate-y-0.5 hover:bg-hot-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hot focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:px-5 sm:py-3 sm:text-sm"
+          className="fixed bottom-4 left-3 z-40 inline-flex items-center gap-2 rounded-full bg-hot px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-ink/20 transition hover:-translate-y-0.5 hover:bg-hot-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hot focus-visible:ring-offset-2 sm:bottom-6 sm:left-6 sm:px-5 sm:py-3 sm:text-sm"
         >
           <Send size={16} aria-hidden="true" />
           <span className="sm:hidden">Free assessment</span>
