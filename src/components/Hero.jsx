@@ -83,10 +83,12 @@ function VideoBackground({ src, poster, maxDurationMs = SLIDE_MAX_MS, onEnded, o
       />
       <motion.video
         ref={ref}
+        src={src}
         initial={{ opacity: 0 }}
         animate={{ opacity: ready ? 1 : 0 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.6, ease: 'easeInOut' }}
+        onLoadedData={() => setReady(true)}
         onPlaying={() => {
           setReady(true)
           startedAt.current = Date.now()
@@ -103,12 +105,10 @@ function VideoBackground({ src, poster, maxDurationMs = SLIDE_MAX_MS, onEnded, o
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         aria-hidden="true"
         tabIndex={-1}
-      >
-        <source src={src} type="video/mp4" onError={() => onFail?.(src)} />
-      </motion.video>
+      />
     </>
   )
 }

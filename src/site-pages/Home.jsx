@@ -108,7 +108,7 @@ export default function Home() {
 
       {/* services grid */}
       <section className="container-x py-20 sm:py-24">
-        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal duration={1} className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">What we do</p>
             <h2 className="mt-3 max-w-xl text-3xl font-bold sm:text-5xl">Everything your technology needs</h2>
@@ -118,7 +118,7 @@ export default function Home() {
         <div className="mt-12 grid auto-rows-fr gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 md:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (
             <Link key={s.slug} to={`/services/${s.slug}`} className="group relative block h-full min-h-[13rem] bg-white [perspective:1200px] sm:min-h-[14rem]">
-              <div className="flip-inner relative flex h-auto w-full flex-col transition-transform duration-700 ease-out md:h-full md:group-hover:[transform:rotateY(180deg)] md:group-focus-visible:[transform:rotateY(180deg)]">
+              <div className="flip-inner relative flex h-auto w-full flex-col transition-transform duration-1000 ease-out md:h-full md:group-hover:[transform:rotateY(180deg)] md:group-focus-visible:[transform:rotateY(180deg)]">
                 {/* front — the service name */}
                 <div className="flip-face flex h-auto flex-col items-start justify-center gap-4 p-7 md:h-full">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand transition md:group-hover:bg-hot md:group-hover:text-white">
